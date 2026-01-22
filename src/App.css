@@ -1,42 +1,536 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+  background: #f3f4f6;
+}
+
+.main-wrapper {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.header h1 {
+  margin-top: 8px;
+  font-size: 30px;
 }
 
 .card {
-  padding: 2em;
+  background: white;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.06);
 }
 
-.read-the-docs {
-  color: #888;
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+input, textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+}
+
+.btn-primary {
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: white;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary:disabled {
+  background: linear-gradient(135deg, #9ca3af, #6b7280);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.cert-item {
+  padding: 14px;
+  border-radius: 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 12px;
+}
+
+.blockchain-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px dashed #d1d5db;
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+}
+
+.blockchain-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.blockchain-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.blockchain-header p {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #6366f1;
+  color: #6366f1;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: #6366f1;
+  color: white;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  font-size: 15px;
+  box-sizing: border-box;
+
+  /* ✅ JARAK KE CARD LIST */
+  margin-bottom: 18px;
+}
+
+.search-input::placeholder {
+  color: #9ca3af;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.wallet-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wallet-info b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.empty {
+  text-align: center;
+  color: #9ca3af;
+  padding: 20px;
+}
+
+.description {
+  margin: 8px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+/* Certificate ID Input Group */
+.certificate-id-input-group {
+  position: relative;
+}
+
+.certificate-id-input-group input {
+  width: 100%;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+
+.status-indicator.loading {
+  background-color: #f0f0f0;
+  color: #666;
+}
+
+.status-indicator.success {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-indicator.error {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.input-error {
+  border-color: #c62828 !important;
+}
+
+.hint {
+  color: #666;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Certificate ID Display */
+.certificate-id-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 6px 10px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  border-left: 3px solid #2196f3;
+}
+
+.certificate-id-display svg {
+  color: #2196f3;
+}
+
+.error-card {
+  background-color: #fee;
+  border-color: #fcc;
+  color: #c00;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.loading-card {
+  text-align: center;
+  color: #666;
+}
+
+.error-card button {
+  margin-left: auto;
+  padding: 6px 12px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* NETWORK STATUS */
+.network-card {
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  border: 1px solid #dbeafe;
+}
+
+.network-status {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.status-dot.connected {
+  background-color: #10b981;
+  animation: pulse 2s infinite;
+}
+
+.status-dot.disconnected {
+  background-color: #ef4444;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* ERROR CARD IMPROVEMENTS */
+.error-card {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+}
+
+.error-content {
+  flex: 1;
+}
+
+.error-content p {
+  margin: 0 0 12px 0;
+}
+
+.error-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.error-actions button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.error-actions button:first-child {
+  background: #dc2626;
+  color: white;
+}
+
+.error-actions .btn-secondary {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+/* LOADING STATE */
+.loading-card {
+  text-align: center;
+  color: #666;
+  padding: 30px 20px;
+  background: #f9fafb;
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* LIST HEADER */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.badge {
+  background: #3b82f6;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* EMPTY STATE */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #9ca3af;
+}
+
+.empty-state svg {
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+}
+
+.empty-state small {
+  font-size: 12px;
+}
+
+/* BLOCKCHAIN CARD IMPROVEMENT */
+.blockchain-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+}
+
+.blockchain-info h4 {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+}
+
+.blockchain-info p {
+  margin: 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* DEBUG PANEL */
+.debug-panel {
+  margin-top: 20px;
+  font-size: 12px;
+}
+
+.debug-panel details {
+  background: #f3f4f6;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.debug-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.debug-panel pre {
+  background: #1f2937;
+  color: #fff;
+  padding: 8px;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin: 4px 0;
+}
+
+.debug-info {
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* DEBUG BADGE IN CERT ITEM */
+.debug-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #6366f1;
+  color: white;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  opacity: 0.7;
+}
+
+/* CERT ITEM IMPROVEMENTS */
+.cert-item {
+  position: relative;
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+  padding: 16px;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.cert-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border-color: #6366f1;
+}
+
+.cert-title {
+  font-size: 18px;
+  color: #1f2937;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.recipient {
+  color: #374151;
+  margin: 8px 0;
+}
+
+.issuer {
+  color: #6b7280;
+}
+
+.date {
+  color: #9ca3af;
+}
+
+/* REFRESH BUTTON */
+.btn-refresh {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  color: #374151;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-refresh:hover:not(:disabled) {
+  background: #e5e7eb;
+}
+
+.btn-refresh:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* NETWORK CARD LAYOUT */
+.network-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ENSURE VISIBILITY */
+.cert-item * {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
 }
